@@ -35,15 +35,13 @@ window.SO = {
   },
 
   /* ---------- CLUB NIGHT PHOTOS ----------
-     Newest first. One line per night.
-     date:  "2026-12-13"
-     cover: put a photo in assets/nights/ and write its path, or leave "" for the flash placeholder
-     link:  the public Google Drive folder ("" shows "developing…")
-     PLACEHOLDERS BELOW: replace or delete them. */
+     One line per night. Order doesn't matter, newest shows first.
+     cover: a Drive photo link / ID (or a path in assets/nights/)
+     link:  the night's Drive folder link (shared "Anyone with the link") */
   nights: [
-    { date: "2026-12-13", venue: "Venue name", city: "Providence", cover: "", link: "" },
-    { date: "2026-12-06", venue: "Venue name", city: "Boston",     cover: "", link: "" },
-    { date: "2026-11-29", venue: "Venue name", city: "Amherst",    cover: "", link: "" },
+    { date: "2026-12-04", venue: "180 Pine", city: "Friday, Dec 4",  cover: "1u6IYfyLzhNzuAvI0SX_mtqFNDqZkLed7", link: "https://drive.google.com/drive/folders/1YmkQuySj-1uttL10M4TT6v0aIQ9nlCVs" },
+    { date: "2026-11-27", venue: "180 Pine", city: "Friday, Nov 27", cover: "1f-CE3gk2Fjyik6di6MZ8JLJtdJBpFjlY", link: "https://drive.google.com/drive/folders/19zQPP5_Vsialew4fp52xcRBYPZ6-7-Qh" },
+    { date: "2026-11-13", venue: "180 Pine", city: "Friday, Nov 13", cover: "1icO4Y-m2Kmp9-nmlI7FoC1kCIdRLL3Ma", link: "https://drive.google.com/drive/folders/1ns_F7qD47XjV5gHoYGyt_FrLH4xb6WMg" },
   ],
 
   /* ---------- UPCOMING EVENTS & STREAMS ----------

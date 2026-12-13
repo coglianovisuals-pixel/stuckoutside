@@ -131,11 +131,12 @@ a.card:active{transform:scale(.985)}
 .discord{background:
   radial-gradient(120% 90% at 100% 0%,rgba(88,101,242,.55),transparent 60%),
   radial-gradient(80% 80% at 0% 100%,rgba(255,43,107,.18),transparent 60%),#0b0b14;
-  border-color:rgba(88,101,242,.6);padding:22px 20px 22px;box-shadow:0 0 40px -10px rgba(88,101,242,.55)}
-.discord h2{font-size:38px}
-.discord-row{display:flex;gap:16px;align-items:center;margin-top:8px}
-.ic-lg{width:56px;height:56px;flex:none;color:#fff;filter:drop-shadow(0 0 12px rgba(88,101,242,.9))}
-.discord .btn-solid{width:100%;background:var(--blurple);border-color:var(--blurple);color:#fff;font-size:17px;padding:14px}
+  border-color:rgba(88,101,242,.6);padding:16px 16px 16px;box-shadow:0 0 40px -10px rgba(88,101,242,.55)}
+.discord h2{font-size:30px}
+.discord p{font-size:14px}
+.discord-row{display:flex;gap:14px;align-items:center;margin-top:6px}
+.ic-lg{width:44px;height:44px;flex:none;color:#fff;filter:drop-shadow(0 0 12px rgba(88,101,242,.9))}
+.discord .btn-solid{width:100%;background:var(--blurple);border-color:var(--blurple);color:#fff;font-size:16px;padding:11px;margin-top:12px}
 
 /* Clip submit */
 .clip-row{display:flex;gap:16px;align-items:center;margin-top:8px}

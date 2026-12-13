@@ -6,6 +6,12 @@
   var MON = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  // Turns a Drive photo link or file ID into a loadable image URL; leaves normal paths alone
+  function photo(src, w) {
+    src = String(src || "");
+    var m = src.match(/(?:\/d\/|[?&]id=)([\w-]{20,})/) || (/^[\w-]{25,}$/.test(src) ? [0, src] : null);
+    return m ? "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w" + (w || 1200) : src;
+  }
   function parseDate(d) { var p = String(d || "").split("-"); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; }
 
   /* ---------- brand ---------- */
@@ -31,7 +37,7 @@
   $("#nights").innerHTML = nights.map(function (n) {
     var d = parseDate(n.date);
     var stamp = d ? "'" + String(d.getFullYear()).slice(2) + " " + pad(d.getMonth() + 1) + " " + pad(d.getDate()) : "";
-    var img = n.cover ? '<img loading="lazy" src="' + esc(n.cover) + '" alt="' + esc(n.venue) + '">' : '<div class="ph"></div>';
+    var img = n.cover ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + esc(photo(n.cover, 900)) + '" alt="' + esc(n.venue) + '">' : '<div class="ph"></div>';
     var inner =
       '<div class="night-img">' + img + '<span class="date-stamp">' + stamp + "</span></div>" +
       '<div class="night-cap"><div><div class="night-venue">' + esc(n.venue) + '</div><div class="night-city">' + esc(n.city) + "</div></div>" +
