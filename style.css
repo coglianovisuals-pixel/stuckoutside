@@ -313,9 +313,9 @@ html,body{background:var(--bg)}
     radial-gradient(26% 6% at 45% 80%,#7d50c6 60%,transparent 62%);
   animation:clouds 60s linear infinite alternate}
 @keyframes clouds{to{transform:translateX(8%)}}
-.glow{position:absolute;left:0;right:0;bottom:16%;height:36%;
+.glow{position:absolute;left:0;right:0;bottom:var(--wl,16%);height:36%;
   background:radial-gradient(70% 60% at 50% 100%,rgba(255,120,210,.45),transparent 70%)}
-.city{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;aspect-ratio:1600/500;min-height:42%}
+.city{position:absolute;inset:0;width:100%;height:100%}
 .city .beacon{animation:blink 1.6s steps(1) infinite}
 .city .sign{filter:drop-shadow(0 0 4px #ff2bd6);animation:flick 5s infinite}
 .city .glint{filter:drop-shadow(0 0 4px #fff)}
@@ -400,6 +400,88 @@ h2{text-shadow:0 0 18px color-mix(in srgb,var(--accent) 35%,transparent)}
 }
 body{background:transparent}
 .vf-photo:not([style]){display:none}
-@media (min-width:900px){.city{min-height:58%}.glow{bottom:30%}}
+
 @media (min-width:1000px){.moon{left:auto;right:10%;top:10%}}
 @media (max-width:999px){.moon{width:46px;top:7%;left:5%;opacity:.7;box-shadow:0 0 24px 6px rgba(255,180,240,.3)}}
+
+/* ===== LOGO + TAGLINE ===== */
+.brand img.logo{display:block;width:min(64vw,270px);max-width:none;max-height:none;height:auto;
+  filter:drop-shadow(0 0 14px rgba(255,43,214,.45)) drop-shadow(0 0 30px rgba(138,59,255,.35))}
+.tag{font-family:"Shrikhand",var(--head);font-weight:400;text-transform:none;font-size:clamp(22px,6vw,28px);
+  letter-spacing:.01em;margin-top:8px;color:#fff;
+  text-shadow:0 0 12px rgba(255,43,214,.55),0 0 28px rgba(138,59,255,.4)}
+.vf-mark img{display:block;width:min(56vw,320px);height:auto;margin:0 auto;filter:drop-shadow(0 0 18px rgba(255,43,214,.4))}
+
+/* =====================================================
+   DESIGN SYSTEM PASS: one set of type, colour, border
+   and spacing rules for the whole page.
+   Fonts: logo + Shrikhand (brand voice), Anton (titles),
+   Inter (reading), VT323 (camcorder labels).
+   Spacing on an 4/8 grid: 4 8 12 16 20 32.
+   ===================================================== */
+:root{
+  --text:#f5f1ff;          /* titles, buttons */
+  --text-2:#d3cae8;        /* body copy */
+  --text-3:#a99cc6;        /* meta, captions */
+  --r:18px; --r-sm:12px; --r-xs:6px;
+  --pad:20px;
+  --body-size:15px; --meta-size:13px; --label-size:18px; --title-size:28px;
+}
+p{color:var(--text-2);font-size:var(--body-size);line-height:1.5}
+
+/* titles: one size everywhere */
+h2,.discord h2{font-size:var(--title-size);line-height:1.05;letter-spacing:.015em;margin:8px 0 8px}
+/* camcorder labels: one size everywhere */
+.ch,.pkg span,.night-go,.stuck,.foot-small,.pill{font-size:var(--label-size);letter-spacing:.1em}
+.pill{font-size:15px;letter-spacing:.06em;border-radius:var(--r-xs)}
+/* body copy: one size everywhere */
+.discord p,.clip p,.pkg li,.sec-head p,.empty p,.work p{font-size:var(--body-size);color:var(--text-2);line-height:1.5}
+.sec-head p,.empty p{color:var(--text-3)}
+.sub{color:var(--text-2);font-size:var(--body-size);text-shadow:0 1px 10px rgba(7,6,26,.9)}
+.event-meta,.night-city{font-size:var(--meta-size)}
+
+/* cards: same padding, radius and border recipe */
+.card,.discord{padding:var(--pad);border-radius:var(--r)}
+.event,.empty,.merch-item{border-radius:var(--r-sm)}
+.empty{border:1px dashed color-mix(in srgb,var(--accent) 45%,transparent);padding:var(--pad);text-align:left;background:rgba(12,10,26,.6)}
+.stuck{border-radius:var(--r-xs);padding:4px 12px;margin-top:16px}
+
+/* buttons: one height, one type size, full width inside cards */
+.btn,.discord .btn-solid{min-height:48px;padding:0 20px;font-size:15px;font-weight:700;margin-top:16px}
+.card .btn{display:flex;width:100%}
+
+/* icons in card rows: same size */
+.ic-lg{width:48px;height:48px}
+.clip-cam{width:48px;height:40px}
+.clip-cam:after{top:8px}
+.discord-row,.clip-row{gap:16px;margin-top:8px}
+
+/* rhythm: 20 between cards, 32 before each section */
+#page{gap:20px}
+.sec{margin-top:12px}
+.sec-head{margin-bottom:16px}
+.pkg{margin-top:16px;gap:8px}
+.pkg span{color:var(--accent);width:68px}
+
+/* header: tighter, centred stack */
+.top{padding:16px 0 4px}
+.brand img.logo{width:min(60vw,250px)}
+.tag{margin-top:4px}
+.sub{margin-top:4px}
+
+/* footer tagline matches the header tagline */
+.foot-tag{font-family:"Shrikhand",var(--head);text-transform:none;font-size:22px;color:#fff;
+  text-shadow:0 0 12px rgba(255,43,214,.55),0 0 28px rgba(138,59,255,.4)}
+.foot-small{color:var(--text-3);margin-top:8px}
+
+/* the camcorder HUD gets a soft backing so it never sits on top of text */
+.hud{background:linear-gradient(180deg,rgba(7,6,26,.96) 55%,rgba(7,6,26,0));padding-bottom:16px}
+
+/* the club photos already carry the camera's own date stamp */
+.night-img img ~ .date-stamp{display:none}
+.night-venue{font-size:20px}
+
+/* socials: same ring size and border width as everything else */
+.socials{gap:16px;margin-top:32px}
+.socials a{width:52px;height:52px}
+.sub:empty{display:none}

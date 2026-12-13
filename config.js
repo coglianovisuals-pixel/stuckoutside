@@ -9,10 +9,10 @@ window.SO = {
   /* ---------- BRAND ---------- */
   // Logo: when it's ready, drop the file in /assets (e.g. assets/logo.png)
   // and put the path here. Leave as "" to show the text wordmark.
-  logo: "",
+  logo: "assets/logo-white.webp",
   name: "STUCK OUTSIDE",
   tagline: "Life's better outside 🌙",
-  subline: "Your plug for everything nightlife",
+  subline: "",
   currentlyStuckIn: "Rhode Island",
 
   /* ---------- LINKS ---------- */

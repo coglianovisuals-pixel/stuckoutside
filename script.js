@@ -17,7 +17,7 @@
   /* ---------- brand ---------- */
   var brand = $("#brand");
   if (C.logo) {
-    brand.innerHTML = '<img src="' + esc(C.logo) + '" alt="' + esc(C.name || "Stuck Outside") + '">';
+    brand.innerHTML = '<img class="logo" src="' + esc(C.logo) + '" alt="' + esc(C.name || "Stuck Outside") + '">';
   } else {
     var parts = String(C.name || "STUCK OUTSIDE").split(" ");
     brand.innerHTML = '<h1 class="wordmark">' + parts.map(esc).join("<br>") + "</h1>";
