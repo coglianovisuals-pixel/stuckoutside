@@ -253,3 +253,153 @@ a.card:active{transform:scale(.985)}
 .wordmark{margin:0;line-height:.88}
 .vf-focus:before,.vf-focus:after{display:none}
 .night:not(:first-child) .night-cap{flex-direction:column;align-items:flex-start;gap:6px}
+
+/* ---------- real photos ---------- */
+.vf-photo{position:absolute;inset:-4%;background:#000 center/cover no-repeat;filter:blur(3px) brightness(.55) saturate(1.2);transform:scale(1.04);animation:drift 12s ease-in-out infinite alternate}
+.vf-photo[style] ~ .vf-scene{opacity:.45}
+.top{position:relative}
+.top-bg{position:absolute;left:-16px;right:-16px;top:-64px;bottom:-10px;z-index:-1;background:center 30%/cover no-repeat;
+  opacity:.38;filter:saturate(1.2) contrast(1.1);
+  -webkit-mask-image:linear-gradient(#000 30%,transparent 100%);mask-image:linear-gradient(#000 30%,transparent 100%)}
+#page{position:relative;z-index:0}
+
+/* camera roll: a 35mm strip that scrolls sideways */
+.roll{margin:0 -16px}
+.roll-strip{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;background:#141210;padding:16px 10px;
+  border-top:10px dashed #050505;border-bottom:10px dashed #050505;scrollbar-width:none}
+.roll-strip::-webkit-scrollbar{display:none}
+.frame{flex:none;width:62%;max-width:280px;margin:0 6px;scroll-snap-align:center;position:relative}
+.frame img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:3px;filter:contrast(1.08) saturate(1.1);background:#222}
+.frame figcaption{position:absolute;left:6px;bottom:4px;font-family:var(--cam);font-size:16px;color:var(--stamp);text-shadow:0 0 4px #000}
+@media (min-width:600px){.roll{margin:0}.roll-strip{border-radius:6px}}
+
+/* =====================================================
+   THEME: PROVIDENCE AT NIGHT
+   Flat layered purple city, moon, river with WaterFire.
+   Blue / red / magenta / purple neon.
+   ===================================================== */
+:root{
+  --bg:#07061a;
+  --card:rgba(12,10,26,.72);
+  --line:rgba(160,140,255,.16);
+  --neon-blue:#2fd9ff;
+  --neon-red:#ff2a3d;
+  --neon-mag:#ff2bd6;
+  --neon-purple:#8a3bff;
+  --sand:#ffb36b;
+  --stamp:#ffb36b;
+  --accent:var(--neon-mag);
+}
+html,body{background:var(--bg)}
+
+/* the world sits behind everything: Providence at night */
+.world{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sky{position:absolute;inset:0;background:
+  linear-gradient(180deg,#0d0726 0%,#1b0f45 22%,#2e1868 40%,#4f2795 54%,#8a3fb8 64%,#d062c4 72%,#ff9ad6 76%,#3a1f73 80%,#120a2a 100%)}
+.stars{position:absolute;inset:0 0 50% 0;opacity:.55;
+  background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 34% 8%,#e6d9ff,transparent),
+    radial-gradient(1.4px 1.4px at 58% 22%,#fff,transparent),radial-gradient(1px 1px at 77% 12%,#ffd1f5,transparent),
+    radial-gradient(1px 1px at 88% 30%,#fff,transparent),radial-gradient(1.2px 1.2px at 22% 36%,#fff,transparent),
+    radial-gradient(1px 1px at 46% 40%,#e6d9ff,transparent),radial-gradient(1px 1px at 68% 4%,#fff,transparent);
+  animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.25}}
+.moon{position:absolute;left:6%;top:9%;width:clamp(54px,12vw,130px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 40% 38%,#fff4fb,#ffd6f0 55%,#f4b4e6);
+  box-shadow:0 0 40px 10px rgba(255,180,240,.35),0 0 120px 40px rgba(180,120,255,.25)}
+.clouds{position:absolute;left:-10%;right:-10%;top:16%;height:30%;opacity:.5;
+  background:
+    radial-gradient(40% 9% at 25% 30%,#6f45b8 60%,transparent 62%),
+    radial-gradient(30% 7% at 70% 55%,#6f45b8 60%,transparent 62%),
+    radial-gradient(26% 6% at 45% 80%,#7d50c6 60%,transparent 62%);
+  animation:clouds 60s linear infinite alternate}
+@keyframes clouds{to{transform:translateX(8%)}}
+.glow{position:absolute;left:0;right:0;bottom:16%;height:36%;
+  background:radial-gradient(70% 60% at 50% 100%,rgba(255,120,210,.45),transparent 70%)}
+.city{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;aspect-ratio:1600/500;min-height:42%}
+.city .beacon{animation:blink 1.6s steps(1) infinite}
+.city .sign{filter:drop-shadow(0 0 4px #ff2bd6);animation:flick 5s infinite}
+.city .glint{filter:drop-shadow(0 0 4px #fff)}
+.city .fire{animation:fire 1.3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center bottom}
+@keyframes fire{0%{opacity:.75}100%{opacity:1}}
+@keyframes flick{0%,90%,100%{opacity:1}92%{opacity:.2}94%{opacity:1}96%{opacity:.4}}
+.fog{position:absolute;left:-20%;right:-20%;bottom:0;height:30%;
+  background:radial-gradient(60% 60% at 30% 80%,rgba(160,110,255,.18),transparent 70%),
+             radial-gradient(50% 50% at 75% 85%,rgba(255,43,214,.12),transparent 70%);
+  animation:fogdrift 18s ease-in-out infinite alternate}
+@keyframes fogdrift{to{transform:translateX(6%)}}
+
+/* darker scrim behind the content column so text stays readable */
+#page:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,6,26,.45),rgba(7,6,26,0) 40%,rgba(7,6,26,.1))}
+
+/* header: chrome wordmark with neon spill */
+.wordmark{filter:drop-shadow(3px 0 0 rgba(255,43,214,.55)) drop-shadow(-3px 0 0 rgba(47,217,255,.45)) drop-shadow(0 0 22px rgba(255,42,61,.35))}
+.tag{letter-spacing:.04em;text-shadow:0 0 14px rgba(255,43,214,.45)}
+.sub{color:#c9b8d8;letter-spacing:.02em}
+.stuck{color:var(--neon-blue);border-color:rgba(47,217,255,.45);box-shadow:0 0 14px -4px rgba(47,217,255,.7),inset 0 0 10px -6px rgba(47,217,255,.8);background:rgba(7,6,26,.5)}
+
+/* cards: smoked glass with a neon edge, each channel its own colour */
+.card,.event,.merch-item{background:var(--card);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}
+.card{border-color:color-mix(in srgb,var(--accent) 38%,transparent);
+  box-shadow:0 0 0 1px rgba(255,255,255,.03) inset,0 0 28px -12px var(--accent)}
+.card:before{content:"";position:absolute;left:0;top:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.9}
+@media (hover:hover){a.card:hover{border-color:var(--accent);box-shadow:0 0 36px -8px var(--accent)}}
+.ch{color:var(--accent);text-shadow:0 0 8px color-mix(in srgb,var(--accent) 70%,transparent);letter-spacing:.14em}
+h2{text-shadow:0 0 18px color-mix(in srgb,var(--accent) 35%,transparent)}
+
+.discord{--accent:var(--neon-blue);
+  background:radial-gradient(120% 90% at 100% 0%,rgba(88,101,242,.5),transparent 60%),
+             radial-gradient(80% 80% at 0% 100%,rgba(138,59,255,.25),transparent 60%),rgba(10,10,30,.78)}
+.discord .btn-solid{background:linear-gradient(90deg,#5865f2,#8a3bff);border:0;box-shadow:0 0 22px -4px rgba(88,101,242,.9)}
+.clip{--accent:var(--neon-red)}
+.clip-cam{border-color:var(--neon-red);box-shadow:0 0 12px -2px var(--neon-red)}
+.clip-cam:after{border-left-color:var(--neon-red)}
+.clip .btn{border-color:rgba(255,42,61,.6)}
+.work{--accent:var(--neon-purple);background:linear-gradient(160deg,rgba(30,14,52,.8),rgba(10,8,24,.8))}
+.pkg span{color:var(--neon-mag)}
+.sec{--accent:var(--neon-mag)}
+#photos{--accent:var(--neon-mag)}
+#vlog{--accent:var(--neon-red)}
+#events{--accent:var(--neon-blue)}
+#merch{--accent:var(--neon-purple)}
+.sec-head .ch{color:var(--accent)}
+.sec-head p{color:#b9a9c9}
+
+/* neon outline buttons */
+.btn:not(.btn-solid){border-color:color-mix(in srgb,var(--accent) 70%,transparent);
+  box-shadow:0 0 14px -6px var(--accent),inset 0 0 12px -8px var(--accent)}
+
+/* flash prints pick up a neon glow from the city */
+.night{box-shadow:0 10px 24px rgba(0,0,0,.6),0 0 30px -10px rgba(255,43,214,.55)}
+.date-stamp{color:var(--sand);text-shadow:0 0 6px rgba(255,120,40,.9),0 0 1px #000}
+
+/* events / empty state */
+.event{border-color:rgba(160,140,255,.2)}
+.empty{border-color:rgba(255,43,214,.35);background:rgba(7,6,26,.45)}
+.event-date{color:var(--neon-blue)}
+
+/* socials as neon rings */
+.socials a{background:rgba(10,8,24,.7);border-color:rgba(255,43,214,.4);box-shadow:0 0 14px -6px var(--neon-mag)}
+.socials a:nth-child(2){border-color:rgba(47,217,255,.45);box-shadow:0 0 14px -6px var(--neon-blue)}
+.socials a:nth-child(3){border-color:rgba(255,42,61,.45);box-shadow:0 0 14px -6px var(--neon-red)}
+.socials a:nth-child(4){border-color:rgba(138,59,255,.5);box-shadow:0 0 14px -6px var(--neon-purple)}
+.foot-tag{text-shadow:0 0 16px rgba(255,138,61,.55)}
+.foot-small{color:#a493b8}
+
+/* intro: the viewfinder looks out over the same dusk */
+.vf{background:linear-gradient(180deg,#0d0726 0%,#2e1868 45%,#8a3fb8 72%,#ff9ad6 86%,#1b0f45 100%)}
+.vf-scene i:nth-child(3){background:radial-gradient(#ff8a3d,transparent 65%)}
+.vf-mark{text-shadow:3px 0 0 rgba(255,43,214,.6),-3px 0 0 rgba(47,217,255,.5),0 0 30px rgba(255,42,61,.45)}
+
+.hud{mix-blend-mode:normal;text-shadow:0 0 6px rgba(0,0,0,.8)}
+.hud .js-stamp{color:var(--sand)}
+
+@media (prefers-reduced-motion:reduce){
+  .stars,.fog,.clouds,.city .beacon,.city .sign,.city .fire{animation:none!important}
+}
+body{background:transparent}
+.vf-photo:not([style]){display:none}
+@media (min-width:900px){.city{min-height:58%}.glow{bottom:30%}}
+@media (min-width:1000px){.moon{left:auto;right:10%;top:10%}}
+@media (max-width:999px){.moon{width:46px;top:7%;left:5%;opacity:.7;box-shadow:0 0 24px 6px rgba(255,180,240,.3)}}

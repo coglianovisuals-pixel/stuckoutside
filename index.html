@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stuck Outside 🌙</title>
 <meta name="description" content="Life's better outside. Your plug for everything nightlife: Discord, club night photos, vlogs, streams and clip submissions.">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#07061a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="STUCK OUTSIDE">
 <meta property="og:description" content="Life's better outside 🌙 Your plug for everything nightlife.">
@@ -20,11 +20,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="config.js"></script>
+<script src="skyline.js" defer></script>
 </head>
 <body class="is-intro">
 
 <!-- ============ INTRO: CAMCORDER VIEWFINDER ============ -->
 <div id="intro" class="vf" role="button" tabindex="0" aria-label="Tap to enter Stuck Outside">
+  <div class="vf-photo" aria-hidden="true"></div>
   <div class="vf-scene" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="vf-frame" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
   <div class="vf-hud vf-tl" aria-hidden="true"><span class="rec-dot"></span> REC</div>
@@ -42,6 +44,17 @@
 </div>
 <div id="flash" aria-hidden="true"></div>
 
+<!-- ============ THE WORLD: Providence at night ============ -->
+<div class="world" aria-hidden="true">
+  <div class="sky"></div>
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <div class="clouds"></div>
+  <div class="glow"></div>
+  <!-- skyline.js draws Providence here -->
+  <div class="fog"></div>
+</div>
+
 <!-- ============ OVERLAYS ============ -->
 <div class="grain" aria-hidden="true"></div>
 <div class="scan" aria-hidden="true"></div>
@@ -56,11 +69,17 @@
 <main id="page">
 
   <header class="top">
+    <div class="top-bg" aria-hidden="true"></div>
     <div class="brand" id="brand"></div>
     <p class="tag" id="tagline"></p>
     <p class="sub" id="subline"></p>
     <p class="stuck">currently stuck in: <span id="stuckIn"></span></p>
   </header>
+
+  <!-- CAMERA ROLL -->
+  <section class="roll" id="roll" hidden aria-label="Camera roll">
+    <div class="roll-strip" id="rollStrip"></div>
+  </section>
 
   <!-- DISCORD -->
   <a class="card discord" id="discordCard" target="_blank" rel="noopener">

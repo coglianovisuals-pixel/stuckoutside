@@ -26,6 +26,18 @@
   $("#subline").textContent = C.subline || "";
   if (C.currentlyStuckIn) $("#stuckIn").textContent = C.currentlyStuckIn; else $(".stuck").hidden = true;
 
+  /* ---------- photos: intro, header, camera roll ---------- */
+  var PH = C.photos || {};
+  if (PH.intro) $(".vf-photo").style.backgroundImage = 'url("' + photo(PH.intro, 1600) + '")';
+  if (PH.header) { $(".top-bg").style.backgroundImage = 'url("' + photo(PH.header, 1400) + '")'; }
+  var roll = C.roll || [];
+  if (roll.length) {
+    $("#roll").hidden = false;
+    $("#rollStrip").innerHTML = roll.map(function (r, i) {
+      return '<figure class="frame"><img loading="lazy" referrerpolicy="no-referrer" src="' + esc(photo(r, 700)) + '" alt=""><figcaption>' + pad(i + 1) + 'A</figcaption></figure>';
+    }).join("");
+  }
+
   /* ---------- main links ---------- */
   $("#discordCard").href = L.discord || "#";
   $("#clipCard").href = L.clipForm || "#";

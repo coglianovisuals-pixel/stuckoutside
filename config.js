@@ -34,6 +34,17 @@ window.SO = {
     title: "",
   },
 
+  /* ---------- PHOTOS ----------
+     Any photo can be a path in /assets OR a Google Drive photo link / file ID.
+     Drive photos must be in a folder shared as "Anyone with the link". */
+  photos: {
+    intro:  "",   // behind the viewfinder (leave "" for none)
+    header: "",   // faded behind the logo (leave "" for none)
+  },
+
+  // Camera roll strip under the header. Add or remove as many as you like.
+  roll: [],
+
   /* ---------- CLUB NIGHT PHOTOS ----------
      One line per night. Order doesn't matter, newest shows first.
      cover: a Drive photo link / ID (or a path in assets/nights/)
